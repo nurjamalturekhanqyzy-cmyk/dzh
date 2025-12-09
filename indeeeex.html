@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Киім таңдау</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  input, button { padding: 8px; margin: 5px 0; }
+  .result { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Киім таңдау алгоритмі</h2>
+<label for="temp">Ауа температурасын енгізіңіз (°C): </label>
+<input type="number" id="temp">
+<button onclick="chooseClothes()">Таңдау</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function chooseClothes() {
+    let T = parseFloat(document.getElementById('temp').value);
+    let result = '';
+
+    if(T > 20){
+        result = 'Жеңіл киім кию';
+    } else if(T > 10){
+        result = 'Жеңіл күртеше кию';
+    } else if(T > 0){
+        result = 'Қалың күртеше кию';
+    } else {
+        result = 'Суық киімдер (пальто, бас киім) кию';
+    }
+
+    document.getElementById('result').innerText = result;
+}
+</script>
+
+</body>
+</html>
